@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOCSIER Training Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>DOCSIER Training Agent</h1>
+            <p class="subtitle">La Importadora de Entrenamiento</p>
+        </header>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <span class="stat-value" id="stat-total">-</span>
+                <span class="stat-label">Total Documents</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-completed">-</span>
+                <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-processing">-</span>
+                <span class="stat-label">Processing</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-pending">-</span>
+                <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-failed">-</span>
+                <span class="stat-label">Failed</span>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <h2>Upload Documents</h2>
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📄</div>
+                <p>Drag & drop files here or click to browse</p>
+                <p class="upload-hint">Supports PDF, DOCX, TXT files</p>
+                <input type="file" id="file-input" multiple accept=".pdf,.docx,.doc,.txt" hidden>
+            </div>
+            <div class="selected-files" id="selected-files"></div>
+            <button class="upload-btn" id="upload-btn" disabled>Upload & Process</button>
+            <div class="upload-progress" id="upload-progress" hidden>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Uploading...</p>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="results-header">
+                <h2>Extraction Results</h2>
+                <div class="filter-controls">
+                    <select id="status-filter">
+                        <option value="">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="processing">Processing</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <button class="refresh-btn" id="refresh-btn">Refresh</button>
+                </div>
+            </div>
+            <div class="results-list" id="results-list">
+                <p class="loading-text">Loading documents...</p>
+            </div>
+        </section>
+
+        <div class="modal" id="detail-modal" hidden>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-filename">Document Details</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
